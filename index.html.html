@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Invited! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D98A;
+    --gold-pale: #FDF5E0;
+    --cream: #FFFDF7;
+    --dark: #1A1208;
+    --dark2: #2E2010;
+    --muted: #7A6540;
+    --rose: #D4697A;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #0F0A02;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(212,105,122,0.08) 0%, transparent 50%);
+    font-family: 'DM Sans', sans-serif;
+    color: #F5EDD4;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.4); }
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .envelope-top {
+    text-align: center;
+    padding: 3rem 0 1rem;
+    animation: fadeDown 1s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pre-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, #F0D98A 0%, #C9A84C 40%, #F0D98A 70%, #A07828 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.3rem;
+  }
+
+  .title-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: rgba(240,217,138,0.7);
+    letter-spacing: 0.05em;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 2rem 0;
+    color: var(--gold);
+    opacity: 0.6;
+    font-size: 1.2rem;
+    letter-spacing: 0.4em;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    max-width: 140px;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 8vw, 4.5rem);
+    font-weight: 700;
+    text-align: center;
+    color: #FFFDF7;
+    line-height: 1.1;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .hero-name span {
+    display: block;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 0.55em;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .age-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: rgba(201,168,76,0.1);
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin: 1.5rem auto;
+    display: block;
+    text-align: center;
+    line-height: 90px;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 2.5rem 0;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .info-card {
+    background: rgba(255,253,247,0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .info-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(255,253,247,0.07);
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.5;
+  }
+
+  .info-card .icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .info-card .label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .info-card .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #FFFDF7;
+    line-height: 1.4;
+  }
+
+  .info-card .sub {
+    font-size: 0.8rem;
+    color: rgba(245,237,212,0.5);
+    margin-top: 0.3rem;
+  }
+
+  .info-card.full {
+    grid-column: 1 / -1;
+  }
+
+  .dresscode-section {
+    margin: 2.5rem 0;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .dress-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dress-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: rgba(245,237,212,0.85);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.2s;
+  }
+
+  .dress-pill:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    color: var(--gold-light);
+  }
+
+  .color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .map-section {
+    margin: 2.5rem 0;
+    animation: fadeUp 1s ease 1.1s both;
+  }
+
+  .map-embed {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    height: 220px;
+    position: relative;
+    background: #1A1A2E;
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: invert(90%) hue-rotate(180deg) saturate(0.7) brightness(0.9);
+  }
+
+  .map-overlay {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(15,10,2,0.9);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .map-overlay a {
+    font-size: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .rsvp-section {
+    margin: 3rem 0 1rem;
+    text-align: center;
+    animation: fadeUp 1s ease 1.3s both;
+  }
+
+  .rsvp-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .rsvp-sub {
+    font-size: 0.85rem;
+    color: rgba(245,237,212,0.5);
+    margin-bottom: 1.8rem;
+  }
+
+  .rsvp-form {
+    background: rgba(255,253,247,0.03);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: left;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #F5EDD4;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input::placeholder { color: rgba(245,237,212,0.3); }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .form-group select option {
+    background: #1A1208;
+    color: #F5EDD4;
+  }
+
+  .rsvp-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #C9A84C, #A07828);
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1A1208;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .rsvp-btn:hover { opacity: 0.9; }
+  .rsvp-btn:active { transform: scale(0.99); }
+
+  .confirmation {
+    display: none;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .confirmation .big-check { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+  .confirmation h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .confirmation p {
+    font-size: 0.9rem;
+    color: rgba(245,237,212,0.6);
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: rgba(245,237,212,0.3);
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s ease 1.5s both;
+  }
+
+  .confetti-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    width: 10px;
+    height: 10px;
+  }
+
+  @media (max-width: 500px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .info-card.full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="page">
+
+  <div class="envelope-top">
+    <p class="pre-label">You are cordially invited to</p>
+    <h1 class="title-main">Birthday</h1>
+    <p class="title-sub">A Night to Remember</p>
+  </div>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <div style="text-align:center; animation: fadeUp 0.8s ease 0.4s both;">
+    <h2 class="hero-name">
+      <span>celebrating</span>
+      Kirana Adzikya
+    </h2>
+    <div class="age-badge">15</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="info-card">
+      <span class="icon">🗓</span>
+      <p class="label">Date</p>
+      <p class="value">Tuesday<br>Januari 6, 2026</p>
+      <p class="sub">Mark your calendar!</p>
+    </div>
+
+    <div class="info-card">
+      <span class="icon">🕖</span>
+      <p class="label">Time</p>
+      <p class="value">7:00 PM</p>
+      <p class="sub">Doors open at 6:30</p>
+    </div>
+
+    <div class="info-card full">
+      <span class="icon">📍</span>
+      <p class="label">Location</p>
+      <p class="value">The Grand Rooftop Ballroom</p>
+      <p class="sub">Jl. Sudirman No. 88, Lantai 30 — Jakarta Pusat, 10220</p>
+    </div>
+  </div>
+
+  <div class="dresscode-section">
+    <p class="section-title">Dress Code</p>
+    <p style="font-size:0.9rem; color:rgba(245,237,212,0.65); margin-bottom:1rem;">
+      The theme is <strong style="color:var(--gold-light);">Black & Gold Gala</strong> — dress to dazzle.
+    </p>
+    <div class="dress-pills">
+      <div class="dress-pill"><span class="color-dot" style="background:#1a1a1a; border:1px solid #555;"></span> All Black</div>
+      <div class="dress-pill"><span class="color-dot" style="background:#C9A84C;"></span> Gold Accents</div>
+      <div class="dress-pill"><span class="color-dot" style="background:#2b2b2b; border:1px solid #555;"></span> Midnight Navy</div>
+      <div class="dress-pill"><span class="color-dot" style="background:#8B7D6B;"></span> Champagne Nude</div>
+      <div class="dress-pill">👗 Formal Attire Required</div>
+      <div class="dress-pill">🚫 No Casual Wear</div>
+    </div>
+  </div>
+
+  <div class="map-section">
+    <p class="section-title">Getting There</p>
+    <div class="map-embed">
+      <iframe
+        src="https://www.openstreetmap.org/export/embed.html?bbox=106.80,−6.22,106.85,−6.18&layer=mapnik&marker=−6.2000,106.8230"
+        allowfullscreen
+        loading="lazy"
+        title="Event Location Map">
+      </iframe>
+      <div class="map-overlay">
+        <span>📍</span>
+        <a href="https://maps.google.com/?q=Jl.+Sudirman+Jakarta" target="_blank">Open in Maps ↗</a>
+      </div>
+    </div>
+    <p style="font-size:0.8rem; color:rgba(245,237,212,0.4); margin-top:0.8rem; text-align:center;">
+      Valet parking available · Nearest MRT: Dukuh Atas (5 min walk)
+    </p>
+  </div>
+
+  <div class="rsvp-section">
+    <h3 class="rsvp-heading">Will you be joining us?</h3>
+    <p class="rsvp-sub">Please RSVP by July 1st, 2025</p>
+
+    <div class="rsvp-form" id="rsvpForm">
+      <div class="form-group">
+        <label>Your Full Name</label>
+        <input type="text" id="nameInput" placeholder="e.g. John Smith" />
+      </div>
+      <div class="form-group">
+        <label>Attendance</label>
+        <select id="attendSelect">
+          <option value="">— Please select —</option>
+          <option value="yes">✅ Yes, I'll be there!</option>
+          <option value="maybe">🤔 Maybe</option>
+          <option value="no">😔 Regretfully can't make it</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Number of Guests</label>
+        <select id="guestSelect">
+          <option value="1">Just me (1)</option>
+          <option value="2">2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+        </select>
+      </div>
+      <button class="rsvp-btn" onclick="submitRSVP()">Confirm Attendance ✦</button>
+    </div>
+
+    <div class="confirmation" id="confirmBox">
+      <span class="big-check">🥂</span>
+      <h3>See you there!</h3>
+      <p id="confirmMsg">We can't wait to celebrate with you.</p>
+    </div>
+  </div>
+
+  <p class="footer-note">
+    For questions, contact the host · Made with love for Sophia's 25th ✦
+  </p>
+
+</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px;
+      height:${size}px;
+      --d:${2+Math.random()*4}s;
+      --delay:-${Math.random()*5}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  function submitRSVP() {
+    const name = document.getElementById('nameInput').value.trim();
+    const attend = document.getElementById('attendSelect').value;
+    const guests = document.getElementById('guestSelect').value;
+
+    if (!name) { document.getElementById('nameInput').focus(); document.getElementById('nameInput').style.borderColor='#D4697A'; return; }
+    if (!attend) { document.getElementById('attendSelect').style.borderColor='#D4697A'; return; }
+
+    const msgs = {
+      yes: `We're so excited to celebrate with you, <strong>${name}</strong>! See you on July 12th 🥂`,
+      maybe: `Thanks <strong>${name}</strong>! We hope to see you there — check back soon!`,
+      no: `We'll miss you, <strong>${name}</strong>! You'll be in our hearts on the night 💛`
+    };
+
+    document.getElementById('confirmMsg').innerHTML = msgs[attend];
+    document.getElementById('rsvpForm').style.display = 'none';
+    document.getElementById('confirmBox').style.display = 'block';
+
+    if (attend === 'yes') launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = ['#C9A84C','#F0D98A','#D4697A','#FFFDF7','#A07828'];
+    for (let i = 0; i < 60; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.style.cssText = `
+          position:fixed; z-index:9999; pointer-events:none;
+          left:${40+Math.random()*20}%; top:50%;
+          width:${6+Math.random()*6}px; height:${6+Math.random()*6}px;
+          background:${colors[Math.floor(Math.random()*colors.length)]};
+          border-radius:${Math.random()>0.5?'50%':'2px'};
+          transition: transform 1.5s ease, opacity 1.5s ease;
+        `;
+        document.body.appendChild(el);
+        requestAnimationFrame(() => {
+          el.style.transform = `translate(${(Math.random()-0.5)*400}px, ${-200-Math.random()*300}px) rotate(${Math.random()*720}deg)`;
+          el.style.opacity = '0';
+        });
+        setTimeout(() => el.remove(), 1600);
+      }, i * 20);
+    }
+  }
+</script>
+</body>
+</html>
